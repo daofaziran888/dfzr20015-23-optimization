@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "node scripts/stamp-desk.mjs && node scripts/check-desk-entry.mjs && vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "desk:build": "node scripts/stamp-desk.mjs && node scripts/check-desk-entry.mjs",
+    "desk:check": "node scripts/check-desk-entry.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",

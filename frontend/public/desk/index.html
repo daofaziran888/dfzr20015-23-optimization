@@ -22,6 +22,14 @@
     <p><button>保存到本机</button></p>
   </form>
 </section>
+<section id="resume" hidden>
+  <h2>接续草稿</h2>
+  <p id="resume-status" aria-live="polite"></p>
+  <div class="controls">
+    <button id="resume-button" class="secondary" type="button">继续写入这一笔</button
+    ><small id="resume-version"></small>
+  </div>
+</section>
 <section>
   <div class="controls">
     <h2>本机日志</h2>
@@ -29,4 +37,20 @@
   </div>
   <div id="items"></div>
 </section>
-</main><script type="module" src="./main.js"></script></body></html>
+<section>
+  <div class="controls">
+    <h2>离线缓存核对</h2>
+    <button id="verify" class="secondary" type="button">重新核验本次更新</button>
+  </div>
+  <output id="update" aria-live="polite"></output>
+  <div class="controls">
+    <button id="reset-audit" class="secondary" type="button">清理曾失败的下载</button>
+  </div>
+  <p><small>清理只删除未完成/失败的下载；所有完整版本缓存都会保留，正在记录的旧标签可继续读取页面、脚本和样式。</small></p>
+  <details>
+    <summary>曾在其他版本保存但没同步的草稿</summary>
+    <p><small>由旧版本写下的草稿只要还在本机，接续入口就不会丢；已保存到本机日志的观察不会重新出现在待办。</small></p>
+  </details>
+  <div id="audits"></div>
+</section>
+</main><script type="module" src="./main.js?v=1fc098f1"></script></body></html>

@@ -12,10 +12,13 @@
 ```text
 .
 ├── frontend/                 Vue 3 + Vite + TypeScript 前端（唯一运行单元）
-│   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
+│   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台（/offline_cache 为独立的核验页）
+│   ├── src/shared/notebook-core.ts   观察草稿、版本切换与缓存清理的共享规则
 │   ├── src/domain/           每个模块独立数据计算与状态逻辑
 │   ├── src/api/local-service.ts   本地数据服务：列表、筛选、动作流转、导出
 │   ├── src/data/             模块元数据 / 示例数据 / localStorage 持久化
+│   ├── public/desk/          移动观察页（页面 / 脚本 / 样式 / Service Worker）
+│   ├── scripts/              desk 版本戳与入口一致性检查
 │   └── vite.config.ts        dev server 配置（open: false，无 /api 代理）
 ├── .gitignore
 └── docker-compose.yml
@@ -74,3 +77,21 @@ npm run build
 ## 工作台使用
 
 移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+### 离线版本切换
+
+- 页面、脚本和样式作为一套入口发布：`public/desk/index.html` 里的 `main.js?v=`、
+  `sw.js` 的 `VERSION` 由 `scripts/stamp-desk.mjs` 写入同一个版本号，
+  `scripts/check-desk-entry.mjs` 在构建时核对它们一致，并确认 Service Worker
+  的预缓存清单覆盖了页面引用的全部本地资源。`npm run build` 会先跑这两步；
+  只改观察页时可用 `npm run desk:build`。
+- Service Worker 安装时先把整套资源写进 `staging:<版本>`，全部成功后才提升为
+  `assets:<版本>`；下载中断只留下可清理的失败标记，正在工作的旧版本缓存不受影响。
+- 草稿逐字段带时间戳写入 localStorage。刷新或重开时按草稿编号与本机日志对齐：
+  已保存的观察不会再变成新的待办；旧版没写完的字和坐标在新版入口下原样保留，
+  观察页的“继续写入这一笔”入口只恢复材料，不重新编号。
+- 同一台手机上可以同时打开不同版本的观察页。标签页每 20 秒写一次心跳，
+  “清理曾失败的下载”只会删除 `staging:`/`failed:` 缓存，完整版本缓存全部保留，
+  清理结果写入 `field-notebook-cleanup` 可回查。
+- 工作台 `/offline_cache` 页可以单独核验这次更新是否仍待补齐：本页版本、
+  已接管版本、仍在记录的旧标签和本机缓存清单会一起展示，并给出“重新核验本次更新”按钮。

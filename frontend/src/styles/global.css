@@ -253,3 +253,12 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 离线缓存核验 */
+.update-card[data-state='pending'] { border-left: 3px solid #d97706; }
+.update-card[data-state='complete'] { border-left: 3px solid #15803d; }
+.update-message { font-size: 13px; margin: 6px 0 0; }
+.update-meta { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.client-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+.cache-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.cache-actions small { color: var(--muted); }
